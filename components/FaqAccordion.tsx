@@ -40,7 +40,7 @@ export default function FaqAccordion({ items }: { items: readonly FaqItem[] }) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => toggle(i)}
-                className="flex w-full items-center justify-between gap-4 rounded-2xl px-5 py-4 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-lavender sm:px-6 sm:py-5"
+                className="flex w-full items-center justify-between gap-3 rounded-2xl px-4 py-3.5 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-lavender sm:gap-4 sm:px-6 sm:py-5"
               >
                 <span className={`text-sm font-semibold transition sm:text-base ${isOpen ? "text-white" : "text-zinc-200"}`}>
                   {item.question}
@@ -78,7 +78,7 @@ export default function FaqAccordion({ items }: { items: readonly FaqItem[] }) {
               }`}
             >
               <div className="overflow-hidden">
-                <p className="px-5 pb-5 text-sm leading-relaxed text-zinc-400 sm:px-6 sm:pb-6">
+                <p className="px-4 pb-4 text-sm leading-relaxed text-zinc-400 sm:px-6 sm:pb-6">
                   {item.answer}
                 </p>
               </div>

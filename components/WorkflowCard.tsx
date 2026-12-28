@@ -42,7 +42,7 @@ export default function WorkflowCard({ studioUrl }: { studioUrl: string }) {
   const current = WORKFLOWS.find((w) => w.id === activeId) ?? WORKFLOWS[0];
 
   return (
-    <div className="glass relative overflow-hidden rounded-2xl p-5 sm:p-6">
+    <div className="glass relative overflow-hidden rounded-2xl p-4 sm:p-6">
       <div className="pointer-events-none absolute -right-14 -top-14 h-40 w-40 rounded-full bg-lavender-glow/20 blur-3xl" aria-hidden />
 
       {/* Top mode switcher + live status */}
@@ -83,10 +83,10 @@ export default function WorkflowCard({ studioUrl }: { studioUrl: string }) {
       </div>
 
       {/* Diagram canvas mimicking Flow Mint Preview: Dark */}
-      <div className="relative mt-4 rounded-xl border border-white/10 bg-[#0a0a12] px-4 py-6">
+      <div className="relative mt-4 rounded-xl border border-white/10 bg-[#0a0a12] px-3 py-5 sm:px-4 sm:py-6">
         {activeId === "flowchart" && (
           <div className="flex flex-col items-center gap-2.5 text-xs">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
               <span className="rounded-lg bg-white/8 px-3 py-1.5 text-zinc-200 ring-1 ring-white/15">Login page</span>
               <span className="text-lavender" aria-hidden>→</span>
               <span className="rounded-lg bg-white/8 px-3 py-1.5 text-zinc-200 ring-1 ring-white/15">Validate DB</span>
@@ -113,7 +113,7 @@ export default function WorkflowCard({ studioUrl }: { studioUrl: string }) {
         )}
 
         {activeId === "erd" && (
-          <div className="grid grid-cols-3 items-center gap-2 text-left font-mono text-[10px]">
+          <div className="grid grid-cols-1 items-stretch gap-2 text-left font-mono text-[11px] min-[440px]:grid-cols-3 min-[440px]:text-[10px]">
             {[
               { name: "users", cols: ["PK id", "email", "name"] },
               { name: "orders", cols: ["PK id", "FK user_id", "total"] },
@@ -139,7 +139,7 @@ export default function WorkflowCard({ studioUrl }: { studioUrl: string }) {
               Next.js App Router
             </span>
             <span className="h-3 w-px bg-lavender/50" aria-hidden />
-            <div className="grid w-full grid-cols-3 gap-2 text-center text-[11px]">
+            <div className="grid w-full grid-cols-1 gap-2 text-center text-[11px] min-[420px]:grid-cols-3">
               <span className="rounded-lg bg-white/6 px-2 py-2 text-zinc-300 ring-1 ring-white/12">API Routes</span>
               <span className="rounded-lg bg-lavender/15 px-2 py-2 font-medium text-lavender-light ring-1 ring-lavender/35">Auth + Stripe</span>
               <span className="rounded-lg bg-white/6 px-2 py-2 text-zinc-300 ring-1 ring-white/12">Supabase DB</span>

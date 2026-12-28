@@ -1,5 +1,6 @@
 import Image from "next/image";
 import FaqAccordion from "@/components/FaqAccordion";
+import HeroHeadline from "@/components/HeroHeadline";
 import { Logo } from "@/components/Logo";
 import Reveal from "@/components/Reveal";
 import WorkflowCard from "@/components/WorkflowCard";
@@ -9,7 +10,7 @@ const modes = ["Flowchart", "Sequence", "SQL → ERD", "JSON Tree", "Markdown", 
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen bg-ink text-zinc-100">
+    <div className="relative min-h-screen overflow-x-clip bg-ink text-zinc-100">
       {/* ambient glow like tubecut */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[900px] overflow-hidden" aria-hidden>
         <div className="absolute left-1/2 top-[-320px] h-[560px] w-[min(860px,120vw)] -translate-x-1/2 rounded-full bg-lavender-glow/20 blur-[140px] animate-pulseGlow" />
@@ -19,9 +20,9 @@ export default function Home() {
       <div className="pointer-events-none absolute inset-0 opacity-[0.35] [background-image:linear-gradient(rgba(255,255,255,.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.035)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:radial-gradient(ellipse_70%_45%_at_50%_0%,black,transparent)]" aria-hidden />
 
       {/* ---------- header ---------- */}
-      <header className="relative z-20 mx-auto flex max-w-6xl items-center justify-between px-5 pt-6 sm:px-8">
+      <header className="relative z-20 mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 pt-5 sm:px-8 sm:pt-6">
         <a href="#top" aria-label="Flow Mint home"><Logo /></a>
-        <a href={STUDIO_URL} target="_blank" rel="noopener noreferrer" className="lavender-gradient inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-zinc-950 shadow-[0_10px_36px_rgba(139,124,240,.45)] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:px-5">
+        <a href={STUDIO_URL} target="_blank" rel="noopener noreferrer" className="lavender-gradient inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold text-zinc-950 shadow-[0_10px_36px_rgba(139,124,240,.45)] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:gap-2 sm:px-5 sm:text-sm">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z" /></svg>
           Open Studio
         </a>
@@ -29,19 +30,11 @@ export default function Home() {
 
       <main id="top" className="relative z-10">
         {/* ---------- hero (tubecut style) ---------- */}
-        <section className="px-5 pb-24 pt-14 text-center sm:px-8 sm:pt-20">
+        <section className="px-4 pb-16 pt-10 text-center sm:px-8 sm:pb-24 sm:pt-20">
           <div className="mx-auto max-w-[68rem]">
             <Reveal>
               <div className="relative">
-                <h1 className="mx-auto max-w-3xl text-[2.6rem] font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
-                  <span className="block text-zinc-100">Fast. Safe. Simple.</span>
-                  <span className="mt-1 flex flex-wrap items-baseline justify-center gap-x-3">
-                    <span className="ghost-text select-none" aria-hidden>diagrams,</span>
-                    <span className="lavender-text-gradient">without</span>
-                    <span className="ghost-text select-none" aria-hidden>dots.</span>
-                  </span>
-                  <span className="mt-2 block text-zinc-100">the <span className="lavender-gradient mx-1 inline-block rounded-2xl px-4 py-1 text-zinc-950 shadow-[0_18px_60px_rgba(139,124,240,.55)]">flowmint</span> way</span>
-                </h1>
+                <HeroHeadline />
 
                 {/* floating labels, like tubecut's End/Start chips */}
                 <span className="glass animate-float absolute -top-4 right-[4%] hidden rotate-[6deg] rounded-lg px-2.5 py-1 text-[10px] text-zinc-400 md:block" style={{ ["--r" as string]: "6deg" }} aria-hidden>Text → Diagram</span>
@@ -50,8 +43,8 @@ export default function Home() {
             </Reveal>
 
             <Reveal delay={120}>
-              <div className="mx-auto mt-10 flex max-w-xl flex-col items-start gap-5 text-left sm:mx-0 sm:ml-auto sm:flex-row sm:items-center sm:gap-8 lg:mr-16">
-                <div className="flex shrink-0 flex-wrap gap-2" aria-hidden>
+              <div className="mx-auto mt-8 flex max-w-xl flex-col items-center gap-4 text-center sm:mx-0 sm:ml-auto sm:mt-10 sm:flex-row sm:items-center sm:gap-8 sm:text-left lg:mr-16">
+                <div className="flex shrink-0 flex-wrap justify-center gap-2 sm:justify-start" aria-hidden>
                   {[".md", "SQL", "JSON", "SVG"].map((f, i) => (
                     <span key={f} className="glass rounded-lg px-2.5 py-1.5 font-mono text-[11px] text-zinc-300" style={{ transform: `rotate(${(i - 1.5) * 5}deg) translateY(${i % 2 ? 4 : 0}px)` }}>{f}</span>
                   ))}
@@ -63,7 +56,7 @@ export default function Home() {
             </Reveal>
 
             <Reveal delay={200}>
-              <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+              <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:mt-10 sm:flex-row sm:gap-4">
                 <a href={STUDIO_URL} target="_blank" rel="noopener noreferrer" className="lavender-gradient inline-flex w-full items-center justify-center gap-2 rounded-xl px-7 py-3.5 text-sm font-semibold text-zinc-950 shadow-[0_16px_50px_rgba(139,124,240,.5)] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:w-auto">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z" /></svg>
                   Try Text to Diagram
@@ -74,11 +67,11 @@ export default function Home() {
           </div>
 
           <Reveal delay={280}>
-            <div className="relative mx-auto mt-14 max-w-[74rem]">
+            <div className="relative mx-auto mt-10 max-w-[74rem] sm:mt-14">
               <div className="pointer-events-none absolute -inset-4 rounded-[36px] bg-lavender-glow/15 opacity-75 blur-3xl" aria-hidden />
-              <div className="glass relative overflow-hidden rounded-[26px] p-2.5 shadow-[0_32px_100px_rgba(0,0,0,.65)] ring-1 ring-white/10 sm:rounded-[32px] sm:p-4">
+              <div className="glass relative overflow-hidden rounded-[20px] p-2 shadow-[0_32px_100px_rgba(0,0,0,.65)] ring-1 ring-white/10 sm:rounded-[32px] sm:p-4">
                 <div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" aria-hidden />
-                <div className="relative overflow-hidden rounded-[18px] bg-ink ring-1 ring-white/10 sm:rounded-[20px]">
+                <div className="relative overflow-hidden rounded-[14px] bg-ink ring-1 ring-white/10 sm:rounded-[20px]">
                   <Image
                     src="/flowmint-showcase.jpg"
                     alt="Flow Mint diagram showcase featuring SQL to ERD, Mermaid Editor, Prompt to Flowchart, Export Formats, Sequence Diagram, and Flow Mint Studio"
@@ -95,25 +88,25 @@ export default function Home() {
         </section>
 
         {/* ---------- every single option ---------- */}
-        <section id="every-option" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-16 sm:px-8 sm:py-24">
-          <div className="grid items-center gap-12 md:grid-cols-2">
+        <section id="every-option" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-12 sm:px-8 sm:py-24">
+          <div className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
             <Reveal>
-              <div className="relative mx-auto max-w-md">
-                <div className="glass rounded-2xl p-5">
+              <div className="relative mx-auto max-w-md pt-3 sm:pt-0">
+                <div className="glass rounded-2xl p-4 sm:p-5">
                   {[
                     { left: "MERMAID", right: "flowchart TD", note: "→ flowchart" },
                     { left: "SQL", right: "CREATE TABLE …", note: "→ ERD" },
                     { left: "JSON", right: "{ API spec }", note: "→ tree" },
                     { left: "MARKDOWN", right: "```mermaid", note: "→ live doc" },
                   ].map((r) => (
-                    <div key={r.left} className="flex items-center justify-between gap-3 border-b border-white/8 py-3 text-xs last:border-0 sm:text-sm">
-                      <span className="font-mono text-zinc-400">{r.left}</span>
-                      <span className="truncate font-mono text-[11px] text-zinc-500 sm:text-xs">{r.right}</span>
+                    <div key={r.left} className="flex items-center justify-between gap-2 border-b border-white/8 py-3 text-[11px] last:border-0 sm:gap-3 sm:text-sm">
+                      <span className="shrink-0 font-mono text-zinc-400">{r.left}</span>
+                      <span className="min-w-0 truncate font-mono text-[11px] text-zinc-500 sm:text-xs">{r.right}</span>
                       <span className="shrink-0 rounded-md bg-white/6 px-2 py-1 font-mono text-[10px] text-lavender-light ring-1 ring-white/10">{r.note}</span>
                     </div>
                   ))}
                 </div>
-                <span className="glass animate-float absolute -right-4 -top-6 rotate-[8deg] rounded-lg px-2.5 py-1 font-mono text-[10px] text-zinc-300 sm:-right-8" style={{ ["--r" as string]: "8deg" }} aria-hidden>6 modes</span>
+                <span className="glass animate-float absolute -top-2 right-2 rotate-[8deg] rounded-lg px-2.5 py-1 font-mono text-[10px] text-zinc-300 sm:-right-8 sm:-top-6" style={{ ["--r" as string]: "8deg" }} aria-hidden>6 modes</span>
               </div>
             </Reveal>
             <Reveal delay={120}>
@@ -133,8 +126,8 @@ export default function Home() {
         </section>
 
         {/* ---------- slice cut finish ---------- */}
-        <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-          <div className="grid items-center gap-12 md:grid-cols-2">
+        <section className="mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-24">
+          <div className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
             <Reveal>
               <div className="md:order-1">
                 <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Prompt. Generate. <span className="text-zinc-500">Finish.</span></h2>
@@ -155,12 +148,12 @@ export default function Home() {
         </section>
 
         {/* ---------- centralized workflow ---------- */}
-        <section id="features" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-16 text-center sm:px-8 sm:py-24">
+        <section id="features" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-12 text-center sm:px-8 sm:py-24">
           <Reveal>
             <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Everything you need,<br /><span className="text-zinc-500">centralized</span> in one place</h2>
             <p className="mx-auto mt-3 max-w-lg text-sm text-zinc-400 sm:text-base">Existing diagram tools brought together in one clean workspace — no jumping between tabs.</p>
           </Reveal>
-          <div className="mt-12 grid gap-4 text-left sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-4 text-left sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 icon: <path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z" />,
@@ -202,12 +195,12 @@ export default function Home() {
         </section>
 
         {/* ---------- studio showcase (overlapping windows) ---------- */}
-        <section id="studio" className="relative mx-auto max-w-6xl scroll-mt-24 px-5 py-16 sm:px-8 sm:py-28">
+        <section id="studio" className="relative mx-auto max-w-6xl scroll-mt-24 px-4 py-12 sm:px-8 sm:py-28">
           <Reveal>
             <h2 className="text-center text-3xl font-semibold tracking-tight sm:text-4xl">One studio.<br /><span className="text-zinc-500">Every diagram.</span></h2>
           </Reveal>
           <Reveal delay={140}>
-            <div className="relative mx-auto mt-14 max-w-4xl">
+            <div className="relative mx-auto mt-8 max-w-4xl sm:mt-14">
               <div className="glass absolute -left-4 top-10 hidden w-[46%] rotate-[-3deg] rounded-2xl p-4 opacity-70 lg:block" aria-hidden>
                 <WindowBar title="PromptDiagramModal" dots />
                 <div className="mt-4 space-y-2 font-mono text-[11px] text-zinc-500">
@@ -233,8 +226,8 @@ export default function Home() {
                     <span className="truncate">“checkout → if payment fails, refund and notify”</span>
                     <span className="ml-auto shrink-0 text-lavender" aria-hidden>⌘↵</span>
                   </div>
-                  <a href={STUDIO_URL} target="_blank" rel="noopener noreferrer" className="lavender-gradient mt-5 inline-flex items-center gap-2 rounded-xl px-8 py-3 text-sm font-semibold text-zinc-950 shadow-[0_14px_44px_rgba(139,124,240,.5)] transition hover:brightness-110">Generate my diagram</a>
-                  <p className="mt-3 text-[11px] text-zinc-600">Ctrl+Enter to re-render · Ctrl+S to save · drag &amp; drop files anywhere</p>
+                  <a href={STUDIO_URL} target="_blank" rel="noopener noreferrer" className="lavender-gradient mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl px-8 py-3 text-sm font-semibold text-zinc-950 shadow-[0_14px_44px_rgba(139,124,240,.5)] transition hover:brightness-110 sm:w-auto">Generate my diagram</a>
+                  <p className="mt-3 text-[11px] leading-relaxed text-zinc-600">Ctrl+Enter to re-render · Ctrl+S to save · drag &amp; drop files anywhere</p>
                 </div>
               </div>
             </div>
@@ -242,8 +235,8 @@ export default function Home() {
         </section>
 
         {/* ---------- FAQ ---------- */}
-        <section id="faq" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-16 sm:px-8 sm:py-24">
-          <div className="grid gap-10 md:grid-cols-[1fr_1.4fr] md:gap-16">
+        <section id="faq" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-12 sm:px-8 sm:py-24">
+          <div className="grid gap-8 md:grid-cols-[1fr_1.4fr] md:gap-16">
             <Reveal>
               <div>
                 <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Frequently asked<br /><span className="text-zinc-500">questions</span></h2>
@@ -287,10 +280,10 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="relative z-10 mx-auto max-w-6xl px-5 pb-28 pt-8 sm:px-8">
+      <footer className="relative z-10 mx-auto max-w-6xl px-4 pb-12 pt-6 sm:px-8 sm:pb-24 sm:pt-8">
         <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
           <Logo size="sm" />
-          <p className="inline-flex items-center gap-1.5 text-xs text-zinc-400">
+          <p className="inline-flex flex-wrap items-center justify-center gap-1.5 text-center text-xs text-zinc-400">
             <svg width="14" height="14" viewBox="0 0 24 24" className="shrink-0 drop-shadow-[0_0_8px_rgba(139,124,240,0.6)]" aria-hidden>
               <defs>
                 <linearGradient id="gemini-lavender" x1="0%" y1="0%" x2="100%" y2="100%">

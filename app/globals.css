@@ -20,8 +20,7 @@ body {
 ::selection { background: #a5b4fc; color: #050508; }
 
 .ghost-text {
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255,255,255,0.16);
+  color: rgba(255, 255, 255, 0.2);
 }
 
 .lavender-gradient {

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import FaqAccordion from "@/components/FaqAccordion";
 import { Logo } from "@/components/Logo";
 import Reveal from "@/components/Reveal";
 import WorkflowCard from "@/components/WorkflowCard";
@@ -251,22 +252,37 @@ export default function Home() {
                 </p>
               </div>
             </Reveal>
-            <div className="space-y-8">
-              {[
-                ["What is Flow Mint?", "Flow Mint is a diagram-as-code studio. You write Markdown, Mermaid, SQL, JSON or plain English, and it renders a live preview you can export and share. Unlike a plain viewer, it also generates diagrams from your words — no syntax memorising required."],
-                ["Do I need an API key for Text to Diagram?", "No. Flow Mint includes built-in AI out of the box — describe a flow, API sequence or SQL schema in plain English and it generates your diagram in seconds, with no login or API key setup required."],
-                ["How do I turn SQL into an ERD?", "Pick SQL to ERD mode, paste your CREATE TABLE script (or drop the .sql file onto the window), and Flow Mint parses tables, primary keys and foreign keys into a clean crow's-foot ERD."],
-                ["My diagram looks broken in an export. What should I do?", "Most exports at 720p-equivalent sizes are tiny by design — export PNG at 2× or SVG for a crisp result. If a preview looks off, press Ctrl+Enter to force a re-render, and check the friendly error hint under the pane."],
-                ["Can I share a diagram with a link?", "Yes. Share Link packs your mode, content and theme into the URL itself — no account, no server copy. Anyone opening it gets the exact same diagram, ready to fork."],
-              ].map(([q, a], i) => (
-                <Reveal key={q} delay={i * 70}>
-                  <article>
-                    <h3 className="text-base font-semibold">{q}</h3>
-                    <p className="mt-2 max-w-xl text-sm leading-relaxed text-zinc-400">{a}</p>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
+            <Reveal delay={100}>
+              <FaqAccordion
+                items={[
+                  {
+                    question: "What is Flow Mint?",
+                    answer:
+                      "Flow Mint is a diagram-as-code studio. You write Markdown, Mermaid, SQL, JSON or plain English, and it renders a live preview you can export and share. Unlike a plain viewer, it also generates diagrams from your words — no syntax memorising required.",
+                  },
+                  {
+                    question: "Do I need an API key for Text to Diagram?",
+                    answer:
+                      "No. Flow Mint includes built-in AI out of the box — describe a flow, API sequence or SQL schema in plain English and it generates your diagram in seconds, with no login or API key setup required.",
+                  },
+                  {
+                    question: "How do I turn SQL into an ERD?",
+                    answer:
+                      "Pick SQL to ERD mode, paste your CREATE TABLE script (or drop the .sql file onto the window), and Flow Mint parses tables, primary keys and foreign keys into a clean crow's-foot ERD.",
+                  },
+                  {
+                    question: "My diagram looks broken in an export. What should I do?",
+                    answer:
+                      "Most exports at 720p-equivalent sizes are tiny by design — export PNG at 2× or SVG for a crisp result. If a preview looks off, press Ctrl+Enter to force a re-render, and check the friendly error hint under the pane.",
+                  },
+                  {
+                    question: "Can I share a diagram with a link?",
+                    answer:
+                      "Yes. Share Link packs your mode, content and theme into the URL itself — no account, no server copy. Anyone opening it gets the exact same diagram, ready to fork.",
+                  },
+                ]}
+              />
+            </Reveal>
           </div>
         </section>
       </main>

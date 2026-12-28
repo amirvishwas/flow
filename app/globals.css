@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #050508;
+}
+
+* { border-color: rgba(255,255,255,0.08); }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #050508;
+  color: #f4f4f5;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection { background: #a5b4fc; color: #050508; }
+
+.ghost-text {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,0.16);
+}
+
+.lavender-gradient {
+  background: linear-gradient(100deg, #c7d2fe 0%, #a5b4fc 35%, #8b7cf0 70%, #e9d5ff 100%);
+}
+
+.lavender-text-gradient {
+  background: linear-gradient(100deg, #e0e7ff, #a5b4fc 45%, #c4b5fd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.09);
+  backdrop-filter: blur(12px);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1);
+}
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { transition: none; opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* range slider like tubecuts trim slider */
+.trim-track {
+  background: linear-gradient(to right, rgba(255,255,255,.18) 0%, rgba(255,255,255,.18) 100%);
+}
+.trim-fill {
+  background: linear-gradient(90deg, #a5b4fc, #8b7cf0);
+  box-shadow: 0 0 16px rgba(139,124,240,.65);
+}
+.handle {
+  width: 10px; height: 18px; border-radius: 999px;
+  background: #fff; border: 2px solid #a5b4fc;
+  box-shadow: 0 2px 10px rgba(0,0,0,.5);
+}
